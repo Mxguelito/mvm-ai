@@ -63,6 +63,10 @@ class Proyecto(db.Model):
         db.Integer
     )
 
+    descripcion = db.Column(
+    db.Text
+   )
+
 # ==================================
 # HEALTH
 # ==================================
@@ -92,7 +96,8 @@ def obtener_proyectos():
             "proximo_paso": p.proximo_paso,
             "prioridad": p.prioridad,
             "salud": p.salud,
-            "progreso": p.progreso
+            "progreso": p.progreso,
+            "descripcion": p.descripcion
         }
         for p in proyectos
     ]

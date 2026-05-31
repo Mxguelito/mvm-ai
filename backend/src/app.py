@@ -81,11 +81,21 @@ def health():
 @app.route("/proyectos")
 def obtener_proyectos():
 
-    proyecto = Proyecto.query.first()
+    proyectos = Proyecto.query.all()
 
-    return {
-        "id": proyecto.id
-    }
+    return [
+        {
+            "id": p.id,
+            "nombre": p.nombre,
+            "estado": p.estado,
+            "checkpoint": p.checkpoint,
+            "proximo_paso": p.proximo_paso,
+            "prioridad": p.prioridad,
+            "salud": p.salud,
+            "progreso": p.progreso
+        }
+        for p in proyectos
+    ]
 
 # ==================================
 # MAIN
